@@ -31,6 +31,96 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
+```
+class Details:
+    def __init__(self):
+        self.name = ""
+        self.age = 0
+
+    def getName(self):
+        self.name = input("Enter Name: ")
+
+    def getAge(self):
+        self.age = int(input("Enter Age: "))
+
+    def displayCommon(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+
+
+class Employee(Details):
+    def __init__(self):
+        super().__init__()
+        self.employee_id = ""
+        self.department = ""
+
+    def getEmployeeDetails(self):
+        print("--- Enter Employee Details ---")
+        self.getName()
+        self.getAge()
+        self.employee_id = input("Enter Employee ID: ")
+        self.department = input("Enter Department: ")
+
+    def displayEmployeeDetails(self):
+        print("\n--- Employee Details ---")
+        self.displayCommon()
+        print("Employee ID:", self.employee_id)
+        print("Department:", self.department)
+
+
+class Patient(Details):
+    def __init__(self):
+        super().__init__()
+        self.patient_id = ""
+        self.disease = ""
+
+    def getPatientDetails(self):
+        print("\n--- Enter Patient Details ---")
+        self.getName()
+        self.getAge()
+        self.patient_id = input("Enter Patient ID: ")
+        self.disease = input("Enter Disease: ")
+
+    def displayPatientDetails(self):
+        print("\n--- Patient Details ---")
+        self.displayCommon()
+        print("Patient ID:", self.patient_id)
+        print("Disease:", self.disease)
+
+
+emp = Employee()
+emp.getEmployeeDetails()
+
+pat = Patient()
+pat.getPatientDetails()
+
+emp.displayEmployeeDetails()
+pat.displayPatientDetails()
+```
 ## Sample Output
+```
+--- Enter Employee Details ---
+Enter Name: Sriram
+Enter Age: 28
+Enter Employee ID: EMP101
+Enter Department: Engineering
+
+--- Enter Patient Details ---
+Enter Name: Arun
+Enter Age: 45
+Enter Patient ID: PAT202
+Enter Disease: Fever
+
+--- Employee Details ---
+Name: Sriram
+Age: 28
+Employee ID: EMP101
+Department: Engineering
+
+--- Patient Details ---
+Name: Arun
+Age: 45
+Patient ID: PAT202
+Disease: Fever
+```
 
